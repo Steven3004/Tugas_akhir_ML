@@ -4,7 +4,7 @@ Repository ini berisi implementasi **replikasi paper** untuk proyek kelompok Tug
 
 > **Paper Referensi:**  
 > Lilis Nur Hayati, Fitrah Yusti Randana, & Herdianti Darwis (2025).  
-> *"An In-depth Exploration of Sentiment Analysis on Hasanuddin Airport using Machine Learning Approaches"*.  
+> _"An In-depth Exploration of Sentiment Analysis on Hasanuddin Airport using Machine Learning Approaches"_.  
 > Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi), Vol. 9, No. 2, hlm. 195–208.  
 > DOI: https://doi.org/10.29207/resti.v9i2.6253  
 > File paper: [reference/docs/ritakomalasari,+2.+FIX+fitrah+195+-+208.pdf](reference/docs/ritakomalasari,+2.+FIX+fitrah+195+-+208.pdf)
@@ -13,12 +13,12 @@ Repository ini berisi implementasi **replikasi paper** untuk proyek kelompok Tug
 
 ## Anggota Kelompok
 
-| No | Nama Lengkap | NIM | Peran / Pembagian Tugas |
-| :-: | :--- | :--- | :--- |
-| 1 | [Nama Anggota 1] | [NIM 1] | Pengumpulan Data, Labeling & Preprocessing (`src/preprocessing.py`) |
-| 2 | [Nama Anggota 2] | [NIM 2] | Ekstraksi Fitur TF-IDF, SMOTE & Training Model (`src/train.py`) |
-| 3 | [Nama Anggota 3] | [NIM 3] | Evaluasi, Cross-Validation & Ekspor Hasil CSV (`src/evaluate.py`) |
-| 4 | [Nama Anggota 4] | [NIM 4] | Analisis Visualisasi (`notebook/Summary.ipynb`) & Dokumentasi |
+| No  | Nama Lengkap     | NIM     |
+| :-: | :--------------- | :------ |
+|  1  | [Nama Anggota 1] | [NIM 1] |
+|  2  | [Nama Anggota 2] | [NIM 2] |
+|  3  | [Nama Anggota 3] | [NIM 3] |
+|  4  | [Nama Anggota 4] | [NIM 4] |
 
 ---
 
@@ -89,6 +89,7 @@ python -m venv .venv
 ```
 
 Aktifkan virtual environment:
+
 - **Windows (PowerShell):**
   ```powershell
   .\.venv\Scripts\Activate.ps1
@@ -122,8 +123,8 @@ jupyter notebook notebook/Summary.ipynb
 
 ## Target Pembanding (Hasil Paper Referensi)
 
-| Algoritma | Best F1-Score pada Paper |
-| :--- | :---: |
-| Support Vector Machine (SVM Linear) | 98.4% |
-| Multinomial Naive Bayes | 93.9% |
-| K-Nearest Neighbor (KNN Euclidean) | 92.0% |
+| Algoritma                           | Best F1-Score pada Paper |
+| :---------------------------------- | :----------------------: |
+| Support Vector Machine (SVM Linear) |          98.4%           |
+| Multinomial Naive Bayes             |          93.9%           |
+| K-Nearest Neighbor (KNN Euclidean)  |          92.0%           |
