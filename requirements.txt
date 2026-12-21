@@ -1,0 +1,14 @@
+# Core Data & Machine Learning
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+imbalanced-learn>=0.12.0
+joblib>=1.3.0
+
+# Indonesian Text Preprocessing (Paper: Sastrawi)
+PySastrawi>=1.2.0
+
+# Visualization & Notebook
+matplotlib>=3.8.0
+seaborn>=0.13.0
+jupyter>=1.0.0

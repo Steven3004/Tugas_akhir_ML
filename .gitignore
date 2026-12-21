@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Environment variables & secrets
+.env
+.env.local
+
+# IDE / Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# Catatan untuk file berukuran besar (>100 MB batas GitHub):
+# Aktifkan baris di bawah hanya jika dataset/model terlalu besar untuk di-push ke GitHub.
+# data/raw/*.zip
+# result/*.h5
+# result/*.pt
