@@ -53,7 +53,6 @@ Setelah seluruh sel berhasil dijalankan, notebook membuat:
 - `sentiment_metrics.csv`
 - `classification_report.csv`
 - `confusion_matrix.csv`
-- `test_predictions.csv`
 - `best_sentiment_model.joblib`
 - `laporan_sentimen.md`
 
