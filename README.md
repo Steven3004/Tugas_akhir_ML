@@ -13,12 +13,12 @@ Repository ini berisi implementasi **replikasi paper** untuk proyek kelompok Tug
 
 ## Anggota Kelompok
 
-| No  | Nama Lengkap     | NIM     |
-| :-: | :--------------- | :------ |
-|  1  | [Nama Anggota 1] | [NIM 1] |
-|  2  | [Nama Anggota 2] | [NIM 2] |
-|  3  | [Nama Anggota 3] | [NIM 3] |
-|  4  | [Nama Anggota 4] | [NIM 4] |
+| No  | Nama Lengkap         | NIM        |
+| :-: | :------------------- | :--------- |
+|  1  | Riki Fauzia Nurjaman | 2428250061 |
+|  2  | [Nama Anggota 2]     | [NIM 2]    |
+|  3  | [Nama Anggota 3]     | [NIM 3]    |
+|  4  | [Nama Anggota 4]     | [NIM 4]    |
 
 ---
 
