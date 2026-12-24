@@ -2,6 +2,40 @@
 
 Proyek ini membangun dan mengevaluasi model klasifikasi sentimen tweet menjadi tiga kelas: **negative**, **neutral**, dan **positive**. Notebook utama dirancang agar dapat dijalankan di Kaggle maupun secara lokal.
 
+## Anggota Kelompok
+
+| No  | Nama Lengkap         | NIM        |
+| :-: | :------------------- | :--------- |
+|  1  | Riki Fauzia Nurjaman | 2428250061 |
+|  2  | Steven Junius        | 2428250023 |
+|  3  | [Nama Anggota 3]     | [NIM 3]    |
+|  4  | [Nama Anggota 4]     | [NIM 4]    |
+
+## Struktur Proyek
+
+```text
+Tugas_akhir_ML/
+├── data/
+│   ├── raw/                                        # Dataset ulasan mentah (CSV)
+│   └── pre-processed/                              # Dataset hasil preprocessing (sastrawi, manual, gabungan)
+├── notebook/
+│   └── Summary.ipynb                               # Notebook ringkasan, tabel perbandingan & visualisasi dari result/*.csv
+├── reference/
+│   └── docs/
+│       └── ritakomalasari,+2.+FIX+fitrah+195+-+208.pdf  # Paper referensi utama
+├── result/
+│   ├── *.csv                                       # Hasil evaluasi (hold-out & Stratified K-Fold CV)
+│   └── *.(joblib|md5)                              # Model tersimpan & file checksum .md5
+├── src/
+│   ├── __init__.py
+│   ├── config.py                                   # Konfigurasi path, rasio split, K-Fold, & grid parameter (Tabel 2 paper)
+│   ├── preprocessing.py                            # Cleaning, case folding, normalisasi slang, Sastrawi stemming, stopword, tokenisasi
+│   ├── train.py                                    # TF-IDF, SMOTE vs Non-SMOTE, tuning & simpan model SVM, Naive Bayes, KNN
+│   └── evaluate.py                                 # Hitung Accuracy, Precision, Recall, F1-Score, Confusion Matrix -> result/*.csv
+├── .gitignore
+├── requirements.txt
+└── README.md
+
 ## Dataset
 
 Dataset berlabel yang digunakan adalah [`data/raw/train.csv`](data/raw/train.csv), dengan kolom `text` dan `sentiment`. File ini berisi 27.481 baris sebelum pembersihan:
