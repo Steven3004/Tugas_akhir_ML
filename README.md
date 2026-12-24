@@ -1,130 +1,60 @@
-# Tugas Akhir Machine Learning — Replikasi Paper Sentiment Analysis
+# Analisis Sentimen Tweet
 
-Repository ini berisi implementasi **replikasi paper** untuk proyek kelompok Tugas Akhir mata kuliah Machine Learning:
+Proyek ini membangun dan mengevaluasi model klasifikasi sentimen tweet menjadi tiga kelas: **negative**, **neutral**, dan **positive**. Notebook utama dirancang agar dapat dijalankan di Kaggle maupun secara lokal.
 
-> **Paper Referensi:**  
-> Lilis Nur Hayati, Fitrah Yusti Randana, & Herdianti Darwis (2025).  
-> _"An In-depth Exploration of Sentiment Analysis on Hasanuddin Airport using Machine Learning Approaches"_.  
-> Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi), Vol. 9, No. 2, hlm. 195–208.  
-> DOI: https://doi.org/10.29207/resti.v9i2.6253  
-> File paper: [reference/docs/ritakomalasari,+2.+FIX+fitrah+195+-+208.pdf](reference/docs/ritakomalasari,+2.+FIX+fitrah+195+-+208.pdf)
+## Dataset
 
----
+Dataset berlabel yang digunakan adalah [`data/raw/train.csv`](data/raw/train.csv), dengan kolom `text` dan `sentiment`. File ini berisi 27.481 baris sebelum pembersihan:
 
-## Anggota Kelompok
+| Sentimen | Jumlah |
+| :-- | --: |
+| Negative | 7.781 |
+| Neutral | 11.118 |
+| Positive | 8.582 |
 
-| No  | Nama Lengkap         | NIM        |
-| :-: | :------------------- | :--------- |
-|  1  | Riki Fauzia Nurjaman | 2428250061 |
-|  2  | [Nama Anggota 2]     | [NIM 2]    |
-|  3  | [Nama Anggota 3]     | [NIM 3]    |
-|  4  | [Nama Anggota 4]     | [NIM 4]    |
+Kolom `selected_text` tidak digunakan sebagai fitur agar model hanya belajar dari teks tweet dan tidak mengalami kebocoran target. Dataset lain di folder unduhan tidak dicampur karena memiliki format dan skema label berbeda. `test.csv` juga tidak digunakan sebagai data uji: sebagian barisnya tidak memiliki teks maupun label. Notebook membagi `train.csv` secara stratified menjadi data latih dan data uji.
 
----
+## Menjalankan notebook di Kaggle
 
-## Struktur Proyek
+1. Buat notebook Kaggle dan tambahkan dataset yang berisi file berlabel `train.csv` melalui **Add Input**.
+2. Buka atau unggah [`notebook/Summary.ipynb`](notebook/Summary.ipynb).
+3. Jalankan semua sel. Notebook mencari file CSV dengan kolom `text` dan `sentiment`. Jika ada lebih dari satu file yang cocok, isi `DATA_PATH` pada sel konfigurasi dengan path yang benar.
+4. Unduh laporan dan hasil dari direktori `/kaggle/working/results`.
 
-```text
-Tugas_akhir_ML/
-├── data/
-│   ├── raw/                                        # Dataset ulasan mentah (CSV)
-│   └── pre-processed/                              # Dataset hasil preprocessing (sastrawi, manual, gabungan)
-├── notebook/
-│   └── Summary.ipynb                               # Notebook ringkasan, tabel perbandingan & visualisasi dari result/*.csv
-├── reference/
-│   └── docs/
-│       └── ritakomalasari,+2.+FIX+fitrah+195+-+208.pdf  # Paper referensi utama
-├── result/
-│   ├── *.csv                                       # Hasil evaluasi (hold-out & Stratified K-Fold CV)
-│   └── *.(joblib|md5)                              # Model tersimpan & file checksum .md5
-├── src/
-│   ├── __init__.py
-│   ├── config.py                                   # Konfigurasi path, rasio split, K-Fold, & grid parameter (Tabel 2 paper)
-│   ├── preprocessing.py                            # Cleaning, case folding, normalisasi slang, Sastrawi stemming, stopword, tokenisasi
-│   ├── train.py                                    # TF-IDF, SMOTE vs Non-SMOTE, tuning & simpan model SVM, Naive Bayes, KNN
-│   └── evaluate.py                                 # Hitung Accuracy, Precision, Recall, F1-Score, Confusion Matrix -> result/*.csv
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
----
-
-## Ringkasan Metodologi Replikasi
-
-Mengikuti alur penelitian pada paper referensi:
-
-1. **Data Collection & Manual Labeling (`data/raw/`)**  
-   Ulasan pengguna (sentimen **positif** dan **negatif**) disimpan dalam format `.csv` di `data/raw/`.
-2. **Text Preprocessing (`src/preprocessing.py` -> `data/pre-processed/`)**
-   - Cleaning (hapus simbol, angka, emoji) & Case Folding
-   - Normalisasi kata tidak baku (kamus slangword)
-   - Stemming Bahasa Indonesia menggunakan `PySastrawi`
-   - Filtering & Stopword Removal dalam 3 skenario: `sastrawi`, `manual`, dan `sastrawi_manual` (mempertahankan kata penting penentu sentimen seperti `"tidak"`, `"baik"`, `"sangat"`)
-   - Tokenization (unigram)
-3. **Feature Extraction & Balancing (`src/train.py`)**
-   - Ekstraksi fitur teks menggunakan **TF-IDF**
-   - Perbandingan eksperimen **dengan SMOTE** dan **tanpa balancing (Non-SMOTE)**
-4. **Skenario Splitting & Validasi (`src/config.py`)**
-   - **Hold-out Split (Train:Val:Test):** `50:25:25`, `60:20:20`, `70:20:10`
-   - **Stratified K-Fold Cross-Validation:** `k = 4`, `k = 5`, `k = 10`
-5. **Model & Hyperparameter Tuning (Tabel 2 Paper)**
-   - **SVM (Linear Kernel):** `C` ∈ `{0.0001, 0.001, 0.01, 0.1, 1, 10, 100, 1000, 10000}`
-   - **Multinomial Naive Bayes:** `alpha` ∈ `{0.0001, 0.001, 0.01, 0.1, 0.5, 1.0, 5.0, 10.0}`
-   - **K-Nearest Neighbor (Euclidean):** `n_neighbors` ∈ `{1, 2, ..., 31}`
-6. **Evaluasi & Ringkasan (`src/evaluate.py` -> `result/*.csv` -> `notebook/Summary.ipynb`)**
-   - Metrik: **Accuracy, Precision, Recall, F1-Score**, dan **Confusion Matrix**
-   - Hasil seluruh skenario diekspor ke `result/*.csv` dan dianalisis di `notebook/Summary.ipynb`.
-
----
-
-## Cara Menjalankan
-
-### 1. Clone Repository & Buat Virtual Environment
+## Menjalankan secara lokal
 
 ```bash
-git clone https://github.com/RikiFauziaNurjaman/Tugas_akhir_ML.git
-cd Tugas_akhir_ML
 python -m venv .venv
 ```
 
-Aktifkan virtual environment:
-
-- **Windows (PowerShell):**
-  ```powershell
-  .\.venv\Scripts\Activate.ps1
-  ```
-- **Linux / macOS:**
-  ```bash
-  source .venv/bin/activate
-  ```
-
-### 2. Install Dependensi
+Aktifkan virtual environment, lalu pasang dependensi dan jalankan Jupyter:
 
 ```bash
 pip install -r requirements.txt
-```
-
-### 3. Jalankan Pipeline Eksperimen
-
-```bash
-python src/preprocessing.py
-python src/train.py
-python src/evaluate.py
-```
-
-### 4. Buka Notebook Ringkasan
-
-```bash
 jupyter notebook notebook/Summary.ipynb
 ```
 
----
+Notebook otomatis membaca `data/raw/train.csv` saat dijalankan dari root proyek.
 
-## Target Pembanding (Hasil Paper Referensi)
+## Alur analisis
 
-| Algoritma                           | Best F1-Score pada Paper |
-| :---------------------------------- | :----------------------: |
-| Support Vector Machine (SVM Linear) |          98.4%           |
-| Multinomial Naive Bayes             |          93.9%           |
-| K-Nearest Neighbor (KNN Euclidean)  |          92.0%           |
+1. Memvalidasi kolom, label, teks kosong, dan duplikasi.
+2. Membersihkan URL, mention, dan spasi tanpa menghapus kata yang membawa sentimen.
+3. Membagi data dengan `train_test_split` berstratifikasi dan `random_state=42`.
+4. Mengubah teks menjadi fitur TF-IDF unigram dan bigram.
+5. Membandingkan Multinomial Naive Bayes, Logistic Regression, dan Linear SVM.
+6. Mengevaluasi accuracy, precision/recall/F1 macro, classification report, dan confusion matrix.
+7. Membuat laporan Markdown serta menyimpan metrik, prediksi, confusion matrix, dan model terbaik.
+
+## Hasil notebook
+
+Setelah seluruh sel berhasil dijalankan, notebook membuat:
+
+- `sentiment_metrics.csv`
+- `classification_report.csv`
+- `confusion_matrix.csv`
+- `test_predictions.csv`
+- `best_sentiment_model.joblib`
+- `laporan_sentimen.md`
+
+Secara lokal, hasil tersimpan di `result/`; di Kaggle, hasil tersimpan di `/kaggle/working/results/`. Nilai evaluasi dan kesimpulan laporan dihitung dari hasil eksekusi, bukan ditentukan sebelumnya.
