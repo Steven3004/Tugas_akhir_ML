@@ -91,3 +91,5 @@ Setelah seluruh sel berhasil dijalankan, notebook membuat:
 - `laporan_sentimen.md`
 
 Secara lokal, hasil tersimpan di `result/`; di Kaggle, hasil tersimpan di `/kaggle/working/results/`. Nilai evaluasi dan kesimpulan laporan dihitung dari hasil eksekusi, bukan ditentukan sebelumnya.
+
+## Menjalankan notebook di Kaggle
